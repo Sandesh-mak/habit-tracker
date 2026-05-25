@@ -1,0 +1,65 @@
+
+
+## 1. How to run
+
+Save the index.html file anywhere on your computer and double-click it. Opens right up in your browser. No installation, no npm, no commands needed.
+
+## 2. Stack and design choices
+
+**Why plain HTML/CSS/JS?**
+
+I didn't want to overcomplicate it. A habit tracker is basically a grid of checkboxes and some buttons. React or Vue would just add extra stuff I don't need. This way the file is small, loads fast, and anyone can read the code.
+
+**Decision 1: Week starts Monday**
+
+I made the week start on Monday because that's how most people plan their work week. Saturday and Sunday stay together as a weekend block. If I started on Sunday, the weekend would get split across two weeks which feels weird when you're looking at your habits.
+
+**Decision 2: Streak shows yesterday's count if today is empty**
+
+Here's the thinking - if I wake up at 8am and open the app, I haven't checked off "Exercise" yet. But I plan to do it later. If the streak showed 0, that would feel bad and make me less motivated. So the streak keeps showing yesterday's number until I actually check today's box. Once I check it, the number goes up. This feels more encouraging.
+
+## 3. Responsive and accessibility
+
+**Phone vs laptop**
+
+On a laptop screen (like 1440px wide), all 7 days fit side by side. You can see everything at once.
+
+On a phone (like 360px wide), the table scrolls sideways. The habit names stay stuck on the left side so you always know which row you're looking at. The checkboxes are still big enough to tap with your thumb.
+
+**Accessibility stuff I did**
+
+You can use your keyboard - Tab to move between buttons, Enter to add a habit or check a box. The focus ring shows up so you know where you are.
+
+**What I skipped**
+
+I didn't add screen reader announcements when the streak number changes. If this was for a company that required accessibility compliance, I'd add it. But for a personal habit tracker, I figured visual feedback (the checkmark turning green) is enough.
+
+## 4. AI usage
+
+I used GitHub Copilot while coding this (the autocomplete thing in VS Code).
+
+**One example where I changed what AI gave me:**
+
+Copilot wrote a streak function that checked 30 days backwards. But it didn't handle "today is unchecked" well - it would show 0 streak even if you had a 5 day streak going. I had to rewrite it to check today's status first, then count from yesterday if today was blank. The AI gave me a starting point but the logic wasn't right for what I wanted.
+
+**Another thing:**
+
+I asked Copilot about making a table column sticky with CSS. It gave me the `position: sticky` code, which I used, but I added a small shadow myself so the sticky column doesn't blend into the rest of the table.
+
+## 5. Honest gap
+
+**The main rough edge:**
+
+If you change your computer's clock backwards to a past date, the app gets confused about what counts as "today" and "future". You could technically add checkmarks to weeks that haven't happened yet. 
+
+**How I'd fix it:**
+
+I'd add a timestamp to every checkmark when it's created. Then when the app loads, I'd compare timestamps and lock any checkmark that was created with a future date. This would stop people from cheating by changing their clock.
+
+**Second thing that's not great:**
+
+The rename feature uses the browser's built-in `prompt()` popup. It works but it's ugly and feels old. With more time, I'd make it so you can click the habit name and it turns into a text box right there in the table. Much cleaner.
+
+**Why I didn't fix these:**
+
+I had to stop somewhere. The core stuff works - adding habits, checking days, streaks updating, navigation, saving data. The edge cases around date manipulation would take more time to get right.
